@@ -1,0 +1,9 @@
+-- =============================================================================
+-- Veltro Cloud — Supabase Database Seed Placeholder
+-- =============================================================================
+-- Add idempotent SQL seed statements here for local development (e.g., initial
+-- regions, OS images, and VPS/dedicated server plans).
+--
+-- Example usage with the Supabase CLI:
+--   npx supabase db reset
+-- =============================================================================
