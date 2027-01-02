@@ -10,6 +10,7 @@ import {
   Terminal,
 } from "lucide-react";
 import { OS_IMAGES } from "@/lib/constants";
+import type { OsImage } from "@/types/server.types";
 import { Reveal } from "@/components/shared/reveal";
 
 const NVME_BARS = [
@@ -18,7 +19,12 @@ const NVME_BARS = [
   { label: "4K Random", speed: "920K IOPS", pct: 88 },
 ];
 
-export function FeatureGrid() {
+export function FeatureGrid({
+  osImages = OS_IMAGES,
+}: {
+  osImages?: OsImage[];
+}) {
+  const displayOs = osImages.length > 0 ? osImages : OS_IMAGES;
   return (
     <section className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
       <Reveal className="mb-12 max-w-2xl">
@@ -117,7 +123,7 @@ export function FeatureGrid() {
               pre-configured Docker stacks in one click.
             </p>
             <div className="mt-4 flex flex-wrap gap-1.5">
-              {OS_IMAGES.map((os) => (
+              {displayOs.map((os) => (
                 <span
                   key={os.id}
                   className="rounded-md border border-[#F5C542]/18 bg-[#0D0B0A] px-2.5 py-1 font-mono text-[11px] text-[#E6DDD3]"

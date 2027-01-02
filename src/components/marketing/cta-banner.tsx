@@ -30,18 +30,18 @@ export function CtaBanner() {
               seconds.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-[#A89F96] sm:text-base">
-              Start with 2GB NVMe RAM at $6/mo or build a custom 64GB dedicated
-              node. Full root access, free DDoS protection, zero lock-in.
+              Start with 2GB NVMe RAM at $6/mo or request a custom 64GB dedicated
+              node. Our team replies personally within 12 hours — zero card required.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/signup"
+                href="/request"
                 className={cn(
                   buttonVariants({ size: "lg" }),
                   "bg-flame-solid shadow-flame min-h-[48px] w-full rounded-xl px-7 text-sm font-semibold text-[#070606] transition-transform hover:scale-[1.02] hover:opacity-95 sm:w-auto"
                 )}
               >
-                Deploy from $6/mo
+                Reserve Your Server
                 <ArrowRight className="size-4" />
               </Link>
               <Link

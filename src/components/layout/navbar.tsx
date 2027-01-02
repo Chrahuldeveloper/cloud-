@@ -4,13 +4,14 @@ import { useEffect, useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "framer-motion";
-import { ArrowRight, Menu, X } from "lucide-react";
+import { Menu, X } from "lucide-react";
 import { BRAND_NAME, MARKETING_NAV_LINKS } from "@/lib/constants";
 import { buttonVariants } from "@/components/ui/button";
 import { BrandMark } from "@/components/shared/brand-mark";
 import { cn } from "@/lib/utils";
+import { NavbarGuestControls } from "./navbar-auth-menu";
 
-export function Navbar() {
+export function Navbar({ authSlot }: { authSlot?: React.ReactNode }) {
   const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -74,25 +75,7 @@ export function Navbar() {
         </nav>
 
         <div className="hidden items-center gap-2.5 md:flex">
-          <Link
-            href="/login"
-            className={cn(
-              buttonVariants({ variant: "ghost", size: "sm" }),
-              "h-9 px-3.5 text-[#D8D0C8] hover:bg-[#1B1613] hover:text-[#FAF6F0]"
-            )}
-          >
-            Login
-          </Link>
-          <Link
-            href="/signup"
-            className={cn(
-              buttonVariants({ size: "sm" }),
-              "bg-flame-solid shadow-flame h-9 rounded-lg px-4 font-semibold text-[#070606] transition-transform hover:scale-[1.02] hover:opacity-95"
-            )}
-          >
-            Deploy Server
-            <ArrowRight className="size-3.5" />
-          </Link>
+          {authSlot ?? <NavbarGuestControls />}
         </div>
 
         <button
@@ -139,9 +122,9 @@ export function Navbar() {
                 onClick={() => setMobileOpen(false)}
                 className="flex min-h-[44px] items-center rounded-lg px-3.5 text-sm font-medium text-[#D8D0C8] transition-colors hover:bg-[#1A1512]"
               >
-                Console Preview
+                My Account
               </Link>
-              <div className="mt-4 grid grid-cols-2 gap-2.5 pt-3 border-t border-[#F5C542]/12">
+              <div className="mt-4 grid grid-cols-2 gap-2.5 border-t border-[#F5C542]/12 pt-3">
                 <Link
                   href="/login"
                   onClick={() => setMobileOpen(false)}
@@ -153,14 +136,14 @@ export function Navbar() {
                   Login
                 </Link>
                 <Link
-                  href="/signup"
+                  href="/request"
                   onClick={() => setMobileOpen(false)}
                   className={cn(
                     buttonVariants(),
                     "bg-flame-solid shadow-flame min-h-[44px] font-semibold text-[#070606]"
                   )}
                 >
-                  Deploy
+                  Request
                 </Link>
               </div>
             </div>

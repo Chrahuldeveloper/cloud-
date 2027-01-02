@@ -4,7 +4,6 @@ import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { motion, useScroll, useTransform } from "framer-motion";
 import {
-  ArrowRight,
   CheckCircle2,
   Cpu,
   HardDrive,
@@ -12,6 +11,7 @@ import {
   SlidersHorizontal,
   Sparkles,
   Terminal,
+  ArrowRight,
 } from "lucide-react";
 import { BRAND_SLUG } from "@/lib/constants";
 import { buttonVariants } from "@/components/ui/button";
@@ -230,7 +230,7 @@ export function Hero() {
             className="mb-6 inline-flex items-center gap-2 rounded-full border border-[#F5C542]/30 bg-[#140F0C]/90 px-3.5 py-1.5 text-xs font-medium text-[#FFD875] shadow-[0_0_24px_-8px_rgba(245,197,66,0.45)]"
           >
             <Sparkles className="size-3.5 text-[#F5C542]" />
-            <span>AMD EPYC + Gen4 NVMe Cloud · Starting at 2GB RAM</span>
+            <span>Early Access · Response within 12 hours</span>
           </motion.div>
 
           <motion.h1
@@ -262,13 +262,13 @@ export function Hero() {
             className="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center"
           >
             <Link
-              href="/signup"
+              href="/request?plan=starter-2g"
               className={cn(
                 buttonVariants({ size: "lg" }),
                 "bg-flame-solid shadow-flame min-h-[48px] rounded-xl px-6 text-sm font-semibold text-[#070606] transition-transform hover:scale-[1.02] hover:opacity-95"
               )}
             >
-              Deploy from $6/mo
+              Request Early Access
               <ArrowRight className="size-4" />
             </Link>
             <Link
@@ -279,7 +279,7 @@ export function Hero() {
               )}
             >
               <SlidersHorizontal className="size-4 text-[#F5C542]" />
-              Build Custom Server
+              Get Custom Quote
             </Link>
           </motion.div>
 

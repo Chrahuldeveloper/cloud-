@@ -1,18 +1,32 @@
+import { Suspense } from "react";
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
 import { BRAND_NAME } from "@/lib/constants";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { LoginForm } from "@/components/auth/login-form";
 
 export const metadata: Metadata = {
   title: "Log in",
   description: `Sign in to your ${BRAND_NAME} Cloud control panel.`,
 };
 
-export default function LoginPage() {
+async function LoginContent({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; error?: string }>;
+}) {
+  const params = await searchParams;
+  const initialError =
+    params.error === "auth_callback_failed"
+      ? "That confirmation link expired or was invalid. Please try signing in again."
+      : undefined;
+
+  return <LoginForm nextPath={params.next} initialError={initialError} />;
+}
+
+export default function LoginPage({
+  searchParams,
+}: {
+  searchParams: Promise<{ next?: string; error?: string }>;
+}) {
   return (
     <div className="obsidian-panel rounded-2xl p-6 shadow-[0_32px_80px_-28px_rgba(0,0,0,0.95)] sm:p-7">
       <div>
@@ -20,60 +34,17 @@ export default function LoginPage() {
           Welcome back
         </h1>
         <p className="mt-1.5 text-sm text-[#A89F96]">
-          UI preview only — Supabase auth is not connected yet.
+          Sign in to manage your NVMe servers, SSH keys, and billing.
         </p>
       </div>
 
-      <div className="mt-6 space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="login-email" className="text-[#E6DDD3]">
-            Email
-          </Label>
-          <Input
-            id="login-email"
-            type="email"
-            placeholder="you@company.com"
-            autoComplete="email"
-            className="min-h-[44px] border-[#F5C542]/20 bg-[#0A0807] text-[#FAF6F0] placeholder:text-[#6E655D]"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="login-password" className="text-[#E6DDD3]">
-            Password
-          </Label>
-          <Input
-            id="login-password"
-            type="password"
-            placeholder="••••••••"
-            autoComplete="current-password"
-            className="min-h-[44px] border-[#F5C542]/20 bg-[#0A0807] text-[#FAF6F0] placeholder:text-[#6E655D]"
-          />
-        </div>
-        <Button
-          disabled
-          className="bg-flame-solid shadow-flame min-h-[44px] w-full rounded-xl font-semibold text-[#070606] opacity-70"
-        >
-          Sign in (Auth stub)
-        </Button>
-
-        <Link
-          href="/dashboard"
-          className={cn(
-            buttonVariants({ variant: "outline" }),
-            "min-h-[44px] w-full rounded-xl border-[#F5C542]/25 bg-[#0D0B0A] text-[#FFD875] hover:border-[#F5C542]/50 hover:bg-[#191411]"
-          )}
-        >
-          Preview Dashboard UI
-          <ArrowRight className="size-4" />
-        </Link>
-      </div>
-
-      <p className="mt-6 text-center text-xs text-[#A89F96]">
-        Don&apos;t have an account?{" "}
-        <Link href="/signup" className="font-medium text-[#FFD875] hover:underline">
-          Deploy your first server
-        </Link>
-      </p>
+      <Suspense
+        fallback={
+          <div className="mt-6 h-56 animate-pulse rounded-xl bg-white/5" />
+        }
+      >
+        <LoginContent searchParams={searchParams} />
+      </Suspense>
     </div>
   );
 }

@@ -1,8 +1,10 @@
 import type { ServerStatus } from "@/types/server.types";
 import { cn } from "@/lib/utils";
 
+type AnyServerStatus = ServerStatus | "terminated";
+
 const STATUS_STYLES: Record<
-  ServerStatus,
+  AnyServerStatus,
   { label: string; dotClass: string; badgeClass: string }
 > = {
   running: {
@@ -30,6 +32,11 @@ const STATUS_STYLES: Record<
     dotClass: "bg-[#FF4D1C]",
     badgeClass: "border-[#FF4D1C]/40 bg-[#FF4D1C]/12 text-[#FF8866]",
   },
+  terminated: {
+    label: "Terminated",
+    dotClass: "bg-zinc-500",
+    badgeClass: "border-white/10 bg-white/5 text-[#8E847A]",
+  },
   error: {
     label: "Error",
     dotClass: "bg-rose-400",
@@ -37,8 +44,8 @@ const STATUS_STYLES: Record<
   },
 };
 
-export function StatusBadge({ status }: { status: ServerStatus }) {
-  const style = STATUS_STYLES[status];
+export function StatusBadge({ status }: { status: AnyServerStatus }) {
+  const style = STATUS_STYLES[status] ?? STATUS_STYLES.provisioning;
 
   return (
     <span

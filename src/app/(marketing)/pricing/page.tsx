@@ -5,6 +5,7 @@ import { CtaBanner } from "@/components/marketing/cta-banner";
 import { CustomVpsBuilder } from "@/components/marketing/custom-vps-builder";
 import { PricingCards } from "@/components/marketing/pricing-cards";
 import { Reveal } from "@/components/shared/reveal";
+import { getCatalogData } from "@/lib/catalog";
 import { SERVER_ADDONS } from "@/lib/constants";
 import { cn } from "@/lib/utils";
 
@@ -14,7 +15,9 @@ export const metadata: Metadata = {
     "Transparent VPS and Dedicated server pricing starting at 2GB RAM / $6 per month.",
 };
 
-export default function PricingPage() {
+export default async function PricingPage() {
+  const { plans, regions, osImages } = await getCatalogData();
+
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 pt-16 pb-12 sm:px-6 md:pt-20">
@@ -34,13 +37,23 @@ export default function PricingPage() {
         </Reveal>
 
         <div className="mt-12">
-          <PricingCards instanceId="pricing-page" />
+          <PricingCards
+            instanceId="pricing-page"
+            plans={plans}
+            regions={regions}
+            osImages={osImages}
+          />
         </div>
       </section>
 
       <section className="mx-auto max-w-6xl px-4 py-14 sm:px-6">
         <Reveal>
-          <CustomVpsBuilder id="builder" />
+          <CustomVpsBuilder
+            id="builder"
+            plans={plans}
+            regions={regions}
+            osImages={osImages}
+          />
         </Reveal>
       </section>
 
@@ -58,7 +71,7 @@ export default function PricingPage() {
           </p>
         </Reveal>
         <Reveal delay={0.06}>
-          <ComparisonTable />
+          <ComparisonTable plans={plans} />
         </Reveal>
       </section>
 

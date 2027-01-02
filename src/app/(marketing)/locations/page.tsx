@@ -3,6 +3,7 @@ import { CtaBanner } from "@/components/marketing/cta-banner";
 import { MetricsStrip } from "@/components/marketing/metrics-strip";
 import { RegionMap } from "@/components/marketing/region-map";
 import { Reveal } from "@/components/shared/reveal";
+import { getCatalogData } from "@/lib/catalog";
 
 export const metadata: Metadata = {
   title: "Locations",
@@ -10,7 +11,9 @@ export const metadata: Metadata = {
     "Global Tier III & Tier IV datacenter regions with direct peering and low latency.",
 };
 
-export default function LocationsPage() {
+export default async function LocationsPage() {
+  const { regions } = await getCatalogData();
+
   return (
     <>
       <section className="mx-auto max-w-6xl px-4 pt-16 pb-14 sm:px-6 md:pt-20">
@@ -30,7 +33,7 @@ export default function LocationsPage() {
         </Reveal>
 
         <div className="mt-10">
-          <RegionMap showFilters showExtendedSpecs />
+          <RegionMap showFilters showExtendedSpecs regions={regions} />
         </div>
       </section>
 

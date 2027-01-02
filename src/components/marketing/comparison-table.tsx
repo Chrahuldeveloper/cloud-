@@ -1,8 +1,14 @@
 import { Check } from "lucide-react";
 import { ALL_PLANS } from "@/lib/constants";
+import type { ServerPlan } from "@/types/server.types";
 import { cn } from "@/lib/utils";
 
-export function ComparisonTable() {
+export function ComparisonTable({
+  plans = ALL_PLANS,
+}: {
+  plans?: ServerPlan[];
+}) {
+  const rows = plans.length > 0 ? plans : ALL_PLANS;
   return (
     <div className="obsidian-panel overflow-hidden rounded-2xl">
       <div className="overflow-x-auto">
@@ -36,7 +42,7 @@ export function ComparisonTable() {
             </tr>
           </thead>
           <tbody className="divide-y divide-[#F5C542]/10">
-            {ALL_PLANS.map((plan) => (
+            {rows.map((plan) => (
               <tr
                 key={plan.id}
                 className={cn(

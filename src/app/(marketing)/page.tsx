@@ -10,14 +10,17 @@ import { PricingCards } from "@/components/marketing/pricing-cards";
 import { RegionMap } from "@/components/marketing/region-map";
 import { Reveal } from "@/components/shared/reveal";
 import { buttonVariants } from "@/components/ui/button";
+import { getCatalogData } from "@/lib/catalog";
 import { cn } from "@/lib/utils";
 
-export default function HomePage() {
+export default async function HomePage() {
+  const { plans, regions, osImages } = await getCatalogData();
+
   return (
     <>
       <Hero />
       <MetricsStrip />
-      <FeatureGrid />
+      <FeatureGrid osImages={osImages} />
 
       {/* Preset Plans + Interactive Server Type Tabs */}
       <section className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 md:py-24">
@@ -50,13 +53,23 @@ export default function HomePage() {
           </Link>
         </Reveal>
 
-        <PricingCards instanceId="home-pricing" />
+        <PricingCards
+          instanceId="home-pricing"
+          plans={plans}
+          regions={regions}
+          osImages={osImages}
+        />
       </section>
 
       {/* Interactive Custom VPS Builder */}
       <section className="mx-auto max-w-6xl px-4 py-12 sm:px-6 md:py-16">
         <Reveal>
-          <CustomVpsBuilder id="custom-builder" />
+          <CustomVpsBuilder
+            id="custom-builder"
+            plans={plans}
+            regions={regions}
+            osImages={osImages}
+          />
         </Reveal>
       </section>
 
@@ -86,7 +99,7 @@ export default function HomePage() {
             <ArrowRight className="size-4" />
           </Link>
         </Reveal>
-        <RegionMap />
+        <RegionMap regions={regions} />
       </section>
 
       {/* FAQ Accordion */}

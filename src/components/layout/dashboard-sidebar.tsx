@@ -6,9 +6,11 @@ import {
   CreditCard,
   ExternalLink,
   LayoutDashboard,
+  LogOut,
   Server,
   Settings,
 } from "lucide-react";
+import { signOutAction } from "@/actions/auth.actions";
 import { BRAND_NAME, DASHBOARD_NAV_LINKS } from "@/lib/constants";
 import { BrandMark } from "@/components/shared/brand-mark";
 import { cn } from "@/lib/utils";
@@ -33,13 +35,15 @@ export function DashboardSidebar() {
           <BrandMark />
           <span>{BRAND_NAME} Cloud</span>
         </Link>
-        <Link
-          href="/"
-          className="inline-flex items-center gap-1 text-xs text-[#A89F96] hover:text-[#FFD875] md:hidden"
-        >
-          Site
-          <ExternalLink className="size-3" />
-        </Link>
+        <form action={signOutAction} className="md:hidden">
+          <button
+            type="submit"
+            className="inline-flex min-h-[36px] items-center gap-1.5 rounded-lg border border-[#F5C542]/18 px-2.5 text-xs text-[#A89F96] hover:text-[#FFD875]"
+          >
+            <LogOut className="size-3.5" />
+            Sign out
+          </button>
+        </form>
       </div>
 
       <nav className="flex flex-1 gap-1.5 overflow-x-auto p-3 md:flex-col">
@@ -69,23 +73,23 @@ export function DashboardSidebar() {
         })}
       </nav>
 
-      <div className="hidden space-y-3 border-t border-[#F5C542]/14 p-4 md:block">
-        <div className="rounded-xl border border-[#F5C542]/18 bg-[#13100E] p-3.5">
-          <p className="font-mono text-[11px] uppercase tracking-wider text-[#FFD875]">
-            UI Preview Mode
-          </p>
-          <p className="mt-1.5 text-xs leading-relaxed text-[#A89F96]">
-            Showing mock servers and invoices. Connect Supabase auth &amp;
-            hypervisor APIs when ready.
-          </p>
-        </div>
+      <div className="hidden space-y-2 border-t border-[#F5C542]/14 p-4 md:block">
         <Link
           href="/"
-          className="flex items-center justify-between rounded-lg px-3 py-2 text-xs text-[#A89F96] transition-colors hover:bg-[#191411] hover:text-[#FAF6F0]"
+          className="flex min-h-[40px] items-center justify-between rounded-lg px-3 py-2 text-xs text-[#A89F96] transition-colors hover:bg-[#191411] hover:text-[#FAF6F0]"
         >
-          <span>Back to marketing site</span>
+          <span>Marketing site</span>
           <ExternalLink className="size-3.5" />
         </Link>
+        <form action={signOutAction}>
+          <button
+            type="submit"
+            className="flex min-h-[40px] w-full items-center gap-2 rounded-lg border border-[#F5C542]/18 bg-[#13100E] px-3 text-xs font-medium text-[#D8D0C8] transition-colors hover:border-[#F5C542]/40 hover:text-[#FFD875]"
+          >
+            <LogOut className="size-3.5" />
+            <span>Sign out</span>
+          </button>
+        </form>
       </div>
     </aside>
   );

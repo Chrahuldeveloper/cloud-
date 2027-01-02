@@ -57,6 +57,8 @@ export interface ServerPlan {
   priceHourlyUsd: number;
   highlighted?: boolean;
   badge?: string;
+  isActive?: boolean;
+  sortOrder?: number;
   description: string;
   features: string[];
 }

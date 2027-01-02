@@ -1,4 +1,4 @@
-import { Cpu, MemoryStick, Server } from "lucide-react";
+import { Server } from "lucide-react";
 import type { ServerStatus } from "@/types/server.types";
 import { StatusBadge } from "./status-badge";
 
@@ -7,9 +7,8 @@ interface ServerCardProps {
   regionCode: string;
   specs: string;
   ipv4?: string | null;
-  status?: ServerStatus;
-  cpuUsagePct?: number;
-  ramUsagePct?: number;
+  status?: ServerStatus | "terminated";
+  osName?: string;
   monthlyUsd?: number;
 }
 
@@ -19,8 +18,7 @@ export function ServerCard({
   specs,
   ipv4,
   status = "provisioning",
-  cpuUsagePct = 0,
-  ramUsagePct = 0,
+  osName,
   monthlyUsd,
 }: ServerCardProps) {
   return (
@@ -42,49 +40,19 @@ export function ServerCard({
         </div>
 
         <p className="mt-4 text-xs text-[#C9C0B7]">{specs}</p>
-        <p className="mt-1 font-mono text-xs text-[#FFD875]">
+        {osName && (
+          <p className="mt-1 font-mono text-[11px] text-[#8E847A]">{osName}</p>
+        )}
+        <p className="mt-2 font-mono text-xs text-[#FFD875]">
           {ipv4 ?? "Allocating IPv4..."}
         </p>
-
-        {status === "running" && (
-          <div className="mt-4 space-y-2.5 border-t border-[#F5C542]/12 pt-4">
-            <div className="space-y-1">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="flex items-center gap-1 text-[#A89F96]">
-                  <Cpu className="size-3 text-[#FF7A18]" /> CPU
-                </span>
-                <span className="font-mono text-[#FAF6F0]">{cpuUsagePct}%</span>
-              </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-white/6">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#FF4D1C] to-[#FF7A18]"
-                  style={{ width: `${cpuUsagePct}%` }}
-                />
-              </div>
-            </div>
-            <div className="space-y-1">
-              <div className="flex items-center justify-between text-[11px]">
-                <span className="flex items-center gap-1 text-[#A89F96]">
-                  <MemoryStick className="size-3 text-[#F5C542]" /> RAM
-                </span>
-                <span className="font-mono text-[#FAF6F0]">{ramUsagePct}%</span>
-              </div>
-              <div className="h-1.5 overflow-hidden rounded-full bg-white/6">
-                <div
-                  className="h-full rounded-full bg-gradient-to-r from-[#FF7A18] to-[#FFD875]"
-                  style={{ width: `${ramUsagePct}%` }}
-                />
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
       {monthlyUsd !== undefined && (
         <div className="mt-4 flex items-center justify-between border-t border-[#F5C542]/12 pt-3 text-xs">
           <span className="text-[#8E847A]">Monthly cap</span>
           <span className="font-mono font-semibold text-[#FAF6F0]">
-            ${monthlyUsd}/mo
+            ${monthlyUsd.toFixed(2)}/mo
           </span>
         </div>
       )}

@@ -1,7 +1,6 @@
 "use client";
 
 import { useState } from "react";
-import Link from "next/link";
 import { AnimatePresence, motion } from "framer-motion";
 import { ArrowRight, Check, Sparkles } from "lucide-react";
 import {
@@ -9,10 +8,11 @@ import {
   DEDICATED_PLANS,
   VPS_PLANS,
 } from "@/lib/constants";
-import type { ServerPlan } from "@/types/server.types";
+import type { OsImage, ServerPlan, ServerRegion } from "@/types/server.types";
 import { buttonVariants } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
 import { CustomVpsBuilder } from "./custom-vps-builder";
+import { RequestServerModal } from "./request-server-modal";
 
 type ServerTab = "shared" | "dedicated" | "custom";
 
@@ -20,16 +20,21 @@ interface PricingCardsProps {
   defaultTab?: ServerTab;
   showTabs?: boolean;
   instanceId?: string;
+  plans?: ServerPlan[];
+  regions?: ServerRegion[];
+  osImages?: OsImage[];
 }
 
 function PlanCard({
   plan,
   annual,
   index,
+  onRequest,
 }: {
   plan: ServerPlan;
   annual: boolean;
   index: number;
+  onRequest: (plan: ServerPlan) => void;
 }) {
   const displayPrice = annual
     ? Math.round(plan.priceMonthlyUsd * ANNUAL_DISCOUNT_MULTIPLIER * 100) / 100
@@ -106,11 +111,15 @@ function PlanCard({
       <div className="relative my-5 grid grid-cols-2 gap-2 rounded-xl border border-[#F5C542]/12 bg-[#0B0908] p-3 font-mono text-xs">
         <div>
           <span className="block text-[10px] text-[#8E847A]">vCPU</span>
-          <span className="font-semibold text-[#FAF6F0]">{plan.vcpu} Core{plan.vcpu > 1 ? "s" : ""}</span>
+          <span className="font-semibold text-[#FAF6F0]">
+            {plan.vcpu} Core{plan.vcpu > 1 ? "s" : ""}
+          </span>
         </div>
         <div>
           <span className="block text-[10px] text-[#8E847A]">RAM</span>
-          <span className="font-semibold text-[#FFD875]">{plan.memoryGb} GB</span>
+          <span className="font-semibold text-[#FFD875]">
+            {plan.memoryGb} GB
+          </span>
         </div>
         <div>
           <span className="block text-[10px] text-[#8E847A]">NVMe</span>
@@ -135,8 +144,9 @@ function PlanCard({
         ))}
       </ul>
 
-      <Link
-        href="/signup"
+      <button
+        type="button"
+        onClick={() => onRequest(plan)}
         className={cn(
           buttonVariants({
             variant: plan.highlighted ? "default" : "outline",
@@ -147,9 +157,9 @@ function PlanCard({
             : "border-[#F5C542]/24 bg-[#0D0B0A] text-[#FAF6F0] hover:border-[#F5C542]/55 hover:bg-[#1A1411] hover:text-[#FFD875]"
         )}
       >
-        Deploy {plan.name}
+        Request {plan.name}
         <ArrowRight className="size-4" />
-      </Link>
+      </button>
     </motion.div>
   );
 }
@@ -158,17 +168,30 @@ export function PricingCards({
   defaultTab = "shared",
   showTabs = true,
   instanceId = "pricing",
+  plans,
+  regions,
+  osImages,
 }: PricingCardsProps) {
   const [serverTab, setServerTab] = useState<ServerTab>(defaultTab);
   const [annual, setAnnual] = useState(false);
+  const [requestedPlan, setRequestedPlan] = useState<ServerPlan | null>(null);
 
-  const plans = serverTab === "dedicated" ? DEDICATED_PLANS : VPS_PLANS;
+  const sharedPlans =
+    plans && plans.some((p) => p.category === "shared")
+      ? plans.filter((p) => p.category === "shared")
+      : VPS_PLANS;
+  const dedicatedPlans =
+    plans && plans.some((p) => p.category === "dedicated")
+      ? plans.filter((p) => p.category === "dedicated")
+      : DEDICATED_PLANS;
+
+  const activePlans =
+    serverTab === "dedicated" ? dedicatedPlans : sharedPlans;
 
   return (
     <div className="space-y-8">
       {showTabs && (
         <div className="flex flex-col items-start justify-between gap-4 sm:flex-row sm:items-center">
-          {/* Server Type Tabs */}
           <div className="inline-flex w-full overflow-x-auto rounded-xl border border-[#F5C542]/18 bg-[#0D0B0A] p-1 sm:w-auto">
             {(
               [
@@ -203,7 +226,6 @@ export function PricingCards({
             })}
           </div>
 
-          {/* Billing Toggle */}
           <div className="inline-flex items-center rounded-xl border border-[#F5C542]/18 bg-[#0D0B0A] p-1">
             {[
               { id: "monthly", label: "Monthly", value: false },
@@ -250,6 +272,9 @@ export function PricingCards({
               id={`${instanceId}-custom-tab`}
               initialAnnual={annual}
               showBillingToggle={false}
+              plans={plans}
+              regions={regions}
+              osImages={osImages}
             />
           </motion.div>
         ) : (
@@ -261,17 +286,39 @@ export function PricingCards({
             transition={{ duration: 0.25 }}
             className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4"
           >
-            {plans.map((plan, index) => (
+            {activePlans.map((plan, index) => (
               <PlanCard
                 key={plan.id}
                 plan={plan}
                 annual={annual}
                 index={index}
+                onRequest={setRequestedPlan}
               />
             ))}
           </motion.div>
         )}
       </AnimatePresence>
+
+      <RequestServerModal
+        open={Boolean(requestedPlan)}
+        onClose={() => setRequestedPlan(null)}
+        plans={plans}
+        regions={regions}
+        osImages={osImages}
+        prefill={
+          requestedPlan
+            ? {
+                mode: "preset",
+                planSlug: requestedPlan.slug,
+                planName: requestedPlan.name,
+                ramGb: requestedPlan.memoryGb,
+                vcpu: requestedPlan.vcpu,
+                storageGb: requestedPlan.storageGb,
+                billingCycle: annual ? "annual" : "monthly",
+              }
+            : undefined
+        }
+      />
     </div>
   );
 }

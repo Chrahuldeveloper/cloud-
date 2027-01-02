@@ -1,14 +1,12 @@
+import "server-only";
 import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import type { Database } from "@/types/database.types";
 import { getSupabaseEnv } from "@/lib/env";
 
 /**
- * Create a Supabase client for use in Server Components, Server Actions,
- * and Route Handlers using Next.js cookie-based SSR authentication.
- *
- * Throws a clear error if NEXT_PUBLIC_SUPABASE_URL or
- * NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are not yet configured in `.env.local`.
+ * Supabase SSR client for Server Components, Server Actions, and Route Handlers.
+ * Reads/writes session cookies via Next.js async `cookies()`.
  */
 export async function createClient() {
   const { url, publishableKey } = getSupabaseEnv();
@@ -25,8 +23,8 @@ export async function createClient() {
             cookieStore.set(name, value, options)
           );
         } catch {
-          // Called from a Server Component where mutating cookies is not allowed.
-          // Session cookie refreshes are handled by `updateSession` in proxy.ts.
+          // Called from a Server Component where cookie mutation is disallowed.
+          // Session cookie refreshes are handled centrally in `src/proxy.ts`.
         }
       },
     },

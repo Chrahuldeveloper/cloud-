@@ -24,10 +24,10 @@ const FOOTER_COLUMNS = [
   {
     title: "Account",
     links: [
+      { label: "Request Server", href: "/request" },
       { label: "Log in", href: "/login" },
-      { label: "Deploy Server", href: "/signup" },
-      { label: "Server Overview", href: "/dashboard/servers" },
-      { label: "Billing Preview", href: "/dashboard/billing" },
+      { label: "Client Dashboard", href: "/dashboard" },
+      { label: "Admin Console", href: "/admin" },
     ],
   },
 ];

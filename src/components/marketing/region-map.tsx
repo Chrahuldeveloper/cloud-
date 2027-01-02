@@ -4,7 +4,7 @@ import { useState } from "react";
 import { motion } from "framer-motion";
 import { Activity, MapPin, Server, ShieldCheck } from "lucide-react";
 import { DATACENTER_REGIONS } from "@/lib/constants";
-import type { RegionGroup } from "@/types/server.types";
+import type { RegionGroup, ServerRegion } from "@/types/server.types";
 import { cn } from "@/lib/utils";
 
 type FilterKey = "all" | RegionGroup;
@@ -19,16 +19,19 @@ const FILTERS: { key: FilterKey; label: string }[] = [
 export function RegionMap({
   showFilters = false,
   showExtendedSpecs = false,
+  regions = DATACENTER_REGIONS,
 }: {
   showFilters?: boolean;
   showExtendedSpecs?: boolean;
+  regions?: ServerRegion[];
 }) {
   const [filter, setFilter] = useState<FilterKey>("all");
+  const sourceRegions = regions.length > 0 ? regions : DATACENTER_REGIONS;
 
   const filtered =
     filter === "all"
-      ? DATACENTER_REGIONS
-      : DATACENTER_REGIONS.filter((r) => r.group === filter);
+      ? sourceRegions
+      : sourceRegions.filter((r) => r.group === filter);
 
   return (
     <div className="space-y-6">

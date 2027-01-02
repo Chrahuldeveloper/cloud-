@@ -1,11 +1,7 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 import { BRAND_NAME } from "@/lib/constants";
-import { Button, buttonVariants } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { Label } from "@/components/ui/label";
-import { cn } from "@/lib/utils";
+import { SignupForm } from "@/components/auth/signup-form";
 
 export const metadata: Metadata = {
   title: "Sign up",
@@ -24,72 +20,11 @@ export default function SignupPage() {
           Create your account
         </h1>
         <p className="mt-1.5 text-sm text-[#A89F96]">
-          UI preview only — Supabase registration is not connected yet.
+          Launch isolated AMD EPYC + Gen4 NVMe servers in under 25 seconds.
         </p>
       </div>
 
-      <div className="mt-6 space-y-4">
-        <div className="space-y-2">
-          <Label htmlFor="signup-name" className="text-[#E6DDD3]">
-            Full name
-          </Label>
-          <Input
-            id="signup-name"
-            type="text"
-            placeholder="Alex Rivera"
-            autoComplete="name"
-            className="min-h-[44px] border-[#F5C542]/20 bg-[#0A0807] text-[#FAF6F0] placeholder:text-[#6E655D]"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="signup-email" className="text-[#E6DDD3]">
-            Email
-          </Label>
-          <Input
-            id="signup-email"
-            type="email"
-            placeholder="you@company.com"
-            autoComplete="email"
-            className="min-h-[44px] border-[#F5C542]/20 bg-[#0A0807] text-[#FAF6F0] placeholder:text-[#6E655D]"
-          />
-        </div>
-        <div className="space-y-2">
-          <Label htmlFor="signup-password" className="text-[#E6DDD3]">
-            Password
-          </Label>
-          <Input
-            id="signup-password"
-            type="password"
-            placeholder="Create a strong password"
-            autoComplete="new-password"
-            className="min-h-[44px] border-[#F5C542]/20 bg-[#0A0807] text-[#FAF6F0] placeholder:text-[#6E655D]"
-          />
-        </div>
-        <Button
-          disabled
-          className="bg-flame-solid shadow-flame min-h-[44px] w-full rounded-xl font-semibold text-[#070606] opacity-70"
-        >
-          Create account (Auth stub)
-        </Button>
-
-        <Link
-          href="/dashboard"
-          className={cn(
-            buttonVariants({ variant: "outline" }),
-            "min-h-[44px] w-full rounded-xl border-[#F5C542]/25 bg-[#0D0B0A] text-[#FFD875] hover:border-[#F5C542]/50 hover:bg-[#191411]"
-          )}
-        >
-          Preview Dashboard UI
-          <ArrowRight className="size-4" />
-        </Link>
-      </div>
-
-      <p className="mt-6 text-center text-xs text-[#A89F96]">
-        Already have an account?{" "}
-        <Link href="/login" className="font-medium text-[#FFD875] hover:underline">
-          Log in
-        </Link>
-      </p>
+      <SignupForm />
     </div>
   );
 }

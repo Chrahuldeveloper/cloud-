@@ -1,15 +1,12 @@
 import { z } from "zod";
 
 /**
- * Environment variable schema for Veltro Cloud.
+ * Public environment variable schema (safe for browser & SSR bundles).
  *
- * Uses safeParse so importing this module never throws when `.env.local`
- * is missing during scaffolding, builds, or local preview.
- *
- * Call `requirePublicEnv()` / `getSupabaseEnv()` when a feature explicitly
- * needs validated credentials at runtime.
+ * Server-only secrets (e.g. `SUPABASE_SECRET_KEY`) live strictly in
+ * `src/lib/env.server.ts`, which imports `server-only` so Next.js blocks
+ * any accidental client bundle import at build time.
  */
-
 const publicEnvSchema = z.object({
   NEXT_PUBLIC_SUPABASE_URL: z.string().url().optional(),
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY: z.string().min(1).optional(),
@@ -51,9 +48,7 @@ export function getSupabaseEnv(): {
     !env.NEXT_PUBLIC_SUPABASE_URL ||
     !env.NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY
   ) {
-    throw new Error(
-      "Missing Supabase environment variables. Set NEXT_PUBLIC_SUPABASE_URL and NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY in .env.local."
-    );
+    throw new Error("Supabase public environment variables are not configured.");
   }
 
   return {

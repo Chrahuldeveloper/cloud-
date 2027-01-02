@@ -3,10 +3,8 @@ import type { Database } from "@/types/database.types";
 import { getSupabaseEnv } from "@/lib/env";
 
 /**
- * Create a Supabase client for use in Client Components ("use client").
- *
- * Throws a clear error if NEXT_PUBLIC_SUPABASE_URL or
- * NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY are not yet configured in `.env.local`.
+ * Supabase browser client for Client Components ("use client").
+ * Uses ONLY the public publishable key (`sb_publishable_xxx`).
  */
 export function createClient() {
   const { url, publishableKey } = getSupabaseEnv();
